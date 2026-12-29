@@ -440,7 +440,7 @@ public class PlayerService extends Service
                 ? curTrack : (curName != null ? curName : "Radioteka");
         MediaMetadata.Builder md = new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, curName != null ? curName : "راديو تكا · بث مباشر")
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, curName != null ? curName : "راديوتيكا · بث مباشر")
                 .putString(MediaMetadata.METADATA_KEY_ALBUM, "Radioteka");
         if (art != null) {
             md.putBitmap(MediaMetadata.METADATA_KEY_ART, art);

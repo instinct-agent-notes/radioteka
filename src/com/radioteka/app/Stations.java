@@ -44,7 +44,7 @@ public class Stations {
         if ("classics".equals(cat)) return "كلاسيكيات";
         if ("christian".equals(cat)) return "مسيحي";
         if ("sports".equals(cat)) return "رياضة";
-        if ("news".equals(cat)) return "منوعات";
+        if ("news".equals(cat)) return "أخبار عربية";
         return cat;
     }
 
@@ -54,6 +54,7 @@ public class Stations {
         if ("classics".equals(cat)) return 0xFF9B59B6;
         if ("christian".equals(cat)) return 0xFF3498DB;
         if ("sports".equals(cat)) return 0xFF1ABC9C;
+        if ("news".equals(cat)) return 0xFFE67E22;
         return 0xFF7F8C9B;
     }
 }

@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
     private static final int BAR = 0xFF22223B;
     private static final int TXT = 0xFFFFFFFF;
     private static final int SUB = 0xFF9A9AB0;
+    private static final int CARD_HI = 0xFF2E2E5C;
 
     private List<Station> all = new ArrayList<Station>();
     private List<Station> filtered = new ArrayList<Station>();
@@ -205,13 +206,13 @@ public class MainActivity extends Activity {
         h.setOrientation(LinearLayout.VERTICAL);
         h.setPadding(dp(20), dp(18), dp(20), dp(8));
         TextView t = new TextView(this);
-        t.setText("Radioteka");
+        t.setText("راديوتيكا");
         t.setTextColor(TXT);
         t.setTextSize(26);
         t.setTypeface(fontBold);
         h.addView(t);
         TextView s = new TextView(this);
-        s.setText("راديو تكا — محطات مصرية، بث مباشر");
+        s.setText("محطات مصرية، بث مباشر");
         s.setTextColor(SUB);
         s.setTextSize(13);
         s.setTypeface(fontReg);
@@ -223,7 +224,7 @@ public class MainActivity extends Activity {
         final String[][] chips = {
                 {"الكل", "all"}, {"المفضلة", "fav"}, {"موسيقى", "music"}, {"شعبي", "sha3by"},
                 {"كلاسيكيات", "classics"}, {"مسيحي", "christian"},
-                {"رياضة", "sports"}, {"منوعات", "news"}
+                {"رياضة", "sports"}, {"أخبار عربية", "news"}
         };
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
@@ -516,9 +517,11 @@ public class MainActivity extends Activity {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(12), dp(10), dp(12), dp(10));
+            boolean current = s.url.equals(currentUrl);
             GradientDrawable card = new GradientDrawable();
             card.setCornerRadius(dp(16));
-            card.setColor(CARD);
+            card.setColor(current ? CARD_HI : CARD);
+            if (current) card.setStroke(dp(2), ACCENT);
             row.setBackground(card);
             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -582,7 +585,6 @@ public class MainActivity extends Activity {
             btn.setBackground(btnBg);
             btn.setPadding(dp(9), dp(9), dp(9), dp(9));
 
-            boolean current = s.url.equals(currentUrl);
             if (current && currentState == PlayerService.ST_LOADING) {
                 btn.setVisibility(View.GONE);
                 spin.setVisibility(View.VISIBLE);

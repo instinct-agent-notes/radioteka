@@ -247,5 +247,23 @@
   "category": "music",
   "url": "https://stream.zeno.fm/ebitxokyr7ptv",
   "id": "راديو_الرجال_إف_إم"
+ },
+ {
+  "name": "إذاعة الجزيرة",
+  "category": "news",
+  "url": "https://live-hls-web-aja-gcp.thehlive.com/VOICE-AJA/aja_audio_only_1.m3u8",
+  "id": "إذاعة_الجزيرة"
+ },
+ {
+  "name": "راديو التلفزيون العربي",
+  "category": "news",
+  "url": "https://l3.itworkscdn.net/alarabyradiolive/alarabyradio_audio/icecast.audio",
+  "id": "راديو_التلفزيون_العربي"
+ },
+ {
+  "name": "BBC عربي",
+  "category": "news",
+  "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio",
+  "id": "BBC_عربي"
  }
 ]
