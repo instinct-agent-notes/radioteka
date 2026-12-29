@@ -21,3 +21,6 @@ keystore/
 # Local
 .DS_Store
 *.log
+
+# apksigner v4 signature output from local builds
+*.idsig
