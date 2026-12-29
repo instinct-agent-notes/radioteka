@@ -398,6 +398,7 @@ public class MainActivity extends Activity {
             i.putExtra("name", s.name);
             i.putExtra("logo", s.logo);
             i.putExtra("cat", s.category);
+            i.putExtra("resolve", s.resolve);
         }
         if (Build.VERSION.SDK_INT >= 26 && PlayerService.ACTION_PLAY.equals(action)) {
             startForegroundService(i);

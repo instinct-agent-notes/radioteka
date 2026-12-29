@@ -30,6 +30,7 @@ public class Stations {
                 s.category = o.optString("category", "music");
                 s.url = o.optString("url", "");
                 s.logo = o.optString("logo", null);
+                s.resolve = o.optString("resolve", null);
                 if (s.name.length() > 0 && s.url.length() > 0) out.add(s);
             }
         } catch (Exception e) {

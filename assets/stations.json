@@ -4,7 +4,8 @@
   "category": "music",
   "url": "https://stream.zeno.fm/qb1zvsykm98uv",
   "id": "نجوم_إف_إم_100_6",
-  "logo": "نجوم_إف_إم_100_6.png"
+  "logo": "نجوم_إف_إم_100_6.png",
+  "resolve": "https://www.nogoumfm.net/wp-json/nogoum/v1/stream"
  },
  {
   "name": "نايل إف إم 104.2",

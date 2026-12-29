@@ -25,6 +25,13 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.SystemClock;
 
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
 public class PlayerService extends Service
         implements MediaPlayer.OnPreparedListener, MediaPlayer.OnErrorListener, MediaPlayer.OnInfoListener {
 
@@ -58,6 +65,7 @@ public class PlayerService extends Service
     private String curLogo;
     private String curCat = "music";
     private String curTrack;
+    private String curResolve;
     private IcyMeta icy;
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
     private int state = ST_IDLE;
@@ -161,6 +169,7 @@ public class PlayerService extends Service
                 curLogo = intent.getStringExtra("logo");
                 String cat = intent.getStringExtra("cat");
                 curCat = cat != null ? cat : "music";
+                curResolve = intent.getStringExtra("resolve");
                 loadArt();
                 startForegroundNow();
                 startStream();
@@ -183,6 +192,7 @@ public class PlayerService extends Service
 
     private void startStream() {
         releasePlayer();
+        String src = resolveStream(curUrl, curResolve);
         try {
             mp = new MediaPlayer();
             mp.setAudioAttributes(new AudioAttributes.Builder()
@@ -193,7 +203,7 @@ public class PlayerService extends Service
             mp.setOnPreparedListener(this);
             mp.setOnErrorListener(this);
             mp.setOnInfoListener(this);
-            mp.setDataSource(curUrl);
+            mp.setDataSource(src);
             setState(ST_LOADING);
             mp.prepareAsync();
         } catch (Exception e) {
@@ -207,6 +217,38 @@ public class PlayerService extends Service
      * shipped, and wrap around at both ends. The player bar and the lock screen
      * buttons both land here, so they always agree.
      */
+    /**
+     * نجوم إف إم only publishes a signed, hour-long URL on its own site, so the
+     * app asks the station's own endpoint for a fresh one each time it tunes in
+     * and falls back to the stored stream if that call fails for any reason.
+     */
+    private String resolveStream(String url, String resolveUrl) {
+        if (resolveUrl == null || resolveUrl.length() == 0) return url;
+        HttpURLConnection c = null;
+        InputStream in = null;
+        try {
+            c = (HttpURLConnection) new URL(resolveUrl).openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
+            c.setRequestProperty("User-Agent", "Radioteka/1.7");
+            in = c.getInputStream();
+            ByteArrayOutputStream buf = new ByteArrayOutputStream();
+            byte[] tmp = new byte[4096];
+            int n;
+            while ((n = in.read(tmp)) > 0 && buf.size() < 65536) buf.write(tmp, 0, n);
+            JSONObject o = new JSONObject(new String(buf.toByteArray(), "UTF-8"));
+            String audio = o.optString("audio", null);
+            if (audio != null && audio.startsWith("http")) return audio;
+        } catch (Exception ignored) {
+        } finally {
+            try { if (in != null) in.close(); } catch (Exception ignored) {}
+            if (c != null) {
+                try { c.disconnect(); } catch (Exception ignored) {}
+            }
+        }
+        return url;
+    }
+
     private void skip(int dir) {
         java.util.List<Station> list = Stations.load(this);
         if (list.isEmpty()) return;
@@ -221,6 +263,7 @@ public class PlayerService extends Service
         curName = s.name;
         curLogo = s.logo;
         curCat = s.category;
+        curResolve = s.resolve;
         loadArt();
         startForegroundNow();
         startStream();
