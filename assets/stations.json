@@ -3,15 +3,15 @@
   "name": "نجوم إف إم 100.6",
   "category": "music",
   "url": "https://stream.zeno.fm/qb1zvsykm98uv",
-  "logo": "نجوم_إف_إم_100_6.png",
-  "id": "نجوم_إف_إم_100_6"
+  "id": "نجوم_إف_إم_100_6",
+  "logo": "نجوم_إف_إم_100_6.png"
  },
  {
   "name": "نايل إف إم 104.2",
   "category": "music",
   "url": "https://audio.nrpstream.com/listen/nile_fm/radio.mp3",
-  "logo": "نايل_إف_إم_104_2.png",
-  "id": "نايل_إف_إم_104_2"
+  "id": "نايل_إف_إم_104_2",
+  "logo": "نايل_إف_إم_104_2.png"
  },
  {
   "name": "ميجا إف إم 92.7",
@@ -29,22 +29,22 @@
   "name": "راديو هيتس 88.2",
   "category": "music",
   "url": "https://radiohits882.radioca.st/;",
-  "logo": "راديو_هيتس_88_2.png",
-  "id": "راديو_هيتس_88_2"
+  "id": "راديو_هيتس_88_2",
+  "logo": "راديو_هيتس_88_2.png"
  },
  {
   "name": "ميكس إف إم 87.8",
   "category": "music",
   "url": "https://stream.zeno.fm/na3vpvn10qruv",
-  "logo": "ميكس_إف_إم_87_8.png",
-  "id": "ميكس_إف_إم_87_8"
+  "id": "ميكس_إف_إم_87_8",
+  "logo": "ميكس_إف_إم_87_8.png"
  },
  {
   "name": "راديو 9090",
   "category": "music",
   "url": "https://9090streaming.mobtada.com/9090FMEGYPT",
-  "logo": "راديو_9090.png",
-  "id": "راديو_9090"
+  "id": "راديو_9090",
+  "logo": "راديو_9090.png"
  },
  {
   "name": "راديو الجونة 100",
@@ -56,8 +56,8 @@
   "name": "راديو وياك",
   "category": "music",
   "url": "https://work.radiowayak.org/listen/live/live.mp3",
-  "logo": "راديو_وياك.png",
-  "id": "راديو_وياك"
+  "id": "راديو_وياك",
+  "logo": "راديو_وياك.png"
  },
  {
   "name": "شعبي إف إم 95",
@@ -75,8 +75,8 @@
   "name": "90s FM",
   "category": "classics",
   "url": "https://eu1.fastcast4u.com/proxy/prontofm?mp=/1",
-  "logo": "90s_FM.png",
-  "id": "90s_FM"
+  "id": "90s_FM",
+  "logo": "90s_FM.png"
  },
  {
   "name": "تسعينات إف إم",
@@ -88,8 +88,8 @@
   "name": "أم كلثوم",
   "category": "classics",
   "url": "https://stream.zeno.fm/zsgrfxg71s8uv",
-  "logo": "أم_كلثوم.png",
-  "id": "أم_كلثوم"
+  "id": "أم_كلثوم",
+  "logo": "أم_كلثوم.png"
  },
  {
   "name": "عمرو دياب راديو",
@@ -110,106 +110,39 @@
   "id": "Elissa_FM"
  },
  {
-  "name": "إذاعة القرآن الكريم من القاهرة",
-  "category": "quran",
-  "url": "https://stream.radiojar.com/8s5u5tpdtwzuv",
-  "logo": "إذاعة_القرآن_الكريم_من_القاهرة.png",
-  "id": "إذاعة_القرآن_الكريم_من_القاهرة"
- },
- {
-  "name": "مشاري العفاسي",
-  "category": "quran",
-  "url": "https://qurango.net/radio/mishary_alafasi",
-  "id": "مشاري_العفاسي"
- },
- {
-  "name": "مصطفى إسماعيل",
-  "category": "quran",
-  "url": "https://qurango.net/radio/mustafa_ismail",
-  "id": "مصطفى_إسماعيل"
- },
- {
-  "name": "ياسر الدوسري",
-  "category": "quran",
-  "url": "https://qurango.net/radio/yasser_aldosari",
-  "id": "ياسر_الدوسري"
- },
- {
-  "name": "محمود خليل الحصري",
-  "category": "quran",
-  "url": "https://qurango.net/radio/mahmoud_khalil_alhussary",
-  "id": "محمود_خليل_الحصري"
- },
- {
-  "name": "عبد الباسط عبد الصمد",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/abdulbasit",
-  "id": "عبد_الباسط_عبد_الصمد"
- },
- {
-  "name": "محمد صديق المنشاوي",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/alminshawi",
-  "id": "محمد_صديق_المنشاوي"
- },
- {
-  "name": "محمود علي البنا",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/albanna",
-  "id": "محمود_علي_البنا"
- },
- {
-  "name": "أبو بكر الشاطري",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/abubakr-shatri",
-  "id": "أبو_بكر_الشاطري"
- },
- {
-  "name": "صلاح بوخاطر",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/salah-bukhatir",
-  "id": "صلاح_بوخاطر"
- },
- {
-  "name": "عادل ريان",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/AdelRayan",
-  "id": "عادل_ريان"
- },
- {
   "name": "أقباط العالم Copt4G",
   "category": "christian",
   "url": "http://66.70.249.70:5828/stream",
-  "logo": "أقباط_العالم_Copt4G.png",
-  "id": "أقباط_العالم_Copt4G"
+  "id": "أقباط_العالم_Copt4G",
+  "logo": "أقباط_العالم_Copt4G.png"
  },
  {
   "name": "Copt4G الكنيسة (ألحان وقداسات)",
   "category": "christian",
   "url": "http://66.70.249.70:5736/;stream.mp3",
-  "logo": "Copt4G_الكنيسة_ألحان_وقداسات_.png",
-  "id": "Copt4G_الكنيسة_ألحان_وقداسات_"
+  "id": "Copt4G_الكنيسة_ألحان_وقداسات_",
+  "logo": "Copt4G_الكنيسة_ألحان_وقداسات_.png"
  },
  {
   "name": "Copt4G العظات",
   "category": "christian",
   "url": "http://66.70.249.70:5832/;stream.mp3",
-  "logo": "Copt4G_العظات.png",
-  "id": "Copt4G_العظات"
+  "id": "Copt4G_العظات",
+  "logo": "Copt4G_العظات.png"
  },
  {
   "name": "Copt4G وقت الخلوة",
   "category": "christian",
   "url": "http://66.70.249.70:5784/;stream.mp3",
-  "logo": "Copt4G_وقت_الخلوة.png",
-  "id": "Copt4G_وقت_الخلوة"
+  "id": "Copt4G_وقت_الخلوة",
+  "logo": "Copt4G_وقت_الخلوة.png"
  },
  {
   "name": "راديو الحياة الأفضل",
   "category": "christian",
   "url": "https://stream.radiojar.com/kc1d6k9ymy5tv",
-  "logo": "راديو_الحياة_الأفضل.png",
-  "id": "راديو_الحياة_الأفضل"
+  "id": "راديو_الحياة_الأفضل",
+  "logo": "راديو_الحياة_الأفضل.png"
  },
  {
   "name": "إنرجي 92.1 NRJ",
@@ -218,65 +151,59 @@
   "id": "إنرجي_92_1_NRJ"
  },
  {
-  "name": "الرقية الشرعية",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/roqya",
-  "id": "الرقية_الشرعية"
- },
- {
-  "name": "المكتبة الصوتية الإسلامية",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/local-library",
-  "id": "المكتبة_الصوتية_الإسلامية"
- },
- {
-  "name": "خالد أبو شادي",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/khaledabushady",
-  "id": "خالد_أبو_شادي"
- },
- {
-  "name": "عمار الملا",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/ammar-almulla",
-  "id": "عمار_الملا"
- },
- {
-  "name": "بندر بليلة",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/bandar-balila",
-  "id": "بندر_بليلة"
- },
- {
-  "name": "أحمد تميم المراغي",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/ahmad-tamim",
-  "id": "أحمد_تميم_المراغي"
- },
- {
-  "name": "ماجد فاروق",
-  "category": "quran",
-  "url": "https://radio.xecod.com/station/majid-farouk",
-  "id": "ماجد_فاروق"
- },
- {
-  "name": "علي حجاج السويسي",
-  "category": "quran",
-  "url": "http://live.mp3quran.net:9842/",
-  "id": "علي_حجاج_السويسي"
- },
- {
   "name": "Arab Mix 256",
   "category": "music",
   "url": "https://stream.zeno.fm/wvqgc9kb1d0uv",
-  "logo": "Arab_Mix_256.png",
-  "id": "Arab_Mix_256"
+  "id": "Arab_Mix_256",
+  "logo": "Arab_Mix_256.png"
  },
  {
   "name": "Arab Mix Drama",
   "category": "music",
   "url": "https://stream.zeno.fm/egynebf171zuv.acc",
-  "logo": "Arab_Mix_Drama.png",
-  "id": "Arab_Mix_Drama"
+  "id": "Arab_Mix_Drama",
+  "logo": "Arab_Mix_Drama.png"
+ },
+ {
+  "name": "إذاعة أنتم نور العالم 5:14",
+  "category": "christian",
+  "url": "https://stream.radiojar.com/ps7z45v12k8uv",
+  "id": "5_14_أنتم_نور_العالم"
+ },
+ {
+  "name": "راديو بي لوغوس",
+  "category": "christian",
+  "url": "https://s4.radio.co/s46a512ea9/listen",
+  "id": "راديو_بي_لوغوس"
+ },
+ {
+  "name": "راديو الرجاء",
+  "category": "christian",
+  "url": "https://i7.streams.ovh/sc/hoperad2/stream/",
+  "id": "راديو_الرجاء"
+ },
+ {
+  "name": "راديو سي إل ڤي",
+  "category": "christian",
+  "url": "https://radio.therockeg.com/clv_64",
+  "id": "راديو_سي_إل_ڤي"
+ },
+ {
+  "name": "راديو الملاك",
+  "category": "christian",
+  "url": "https://almalakradio.out.airtime.pro/almalakradio_a",
+  "id": "راديو_الملاك"
+ },
+ {
+  "name": "راديو راكوتي",
+  "category": "christian",
+  "url": "https://sc-e1.streamcyclone.com/rakoty_live/rakotyaudio/playlist.m3u8",
+  "id": "راديو_راكوتي"
+ },
+ {
+  "name": "إذاعة أقباط العالم",
+  "category": "christian",
+  "url": "https://usa18.fastcast4u.com/proxy/copt4gmain?mp=/1",
+  "id": "إذاعة_أقباط_العالم"
  }
 ]

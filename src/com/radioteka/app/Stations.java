@@ -42,7 +42,6 @@ public class Stations {
         if ("music".equals(cat)) return "موسيقى";
         if ("sha3by".equals(cat)) return "شعبي";
         if ("classics".equals(cat)) return "كلاسيكيات";
-        if ("quran".equals(cat)) return "قرآن";
         if ("christian".equals(cat)) return "مسيحي";
         if ("sports".equals(cat)) return "رياضة";
         if ("news".equals(cat)) return "منوعات";
@@ -53,7 +52,6 @@ public class Stations {
         if ("music".equals(cat)) return 0xFFE94560;
         if ("sha3by".equals(cat)) return 0xFFF5A623;
         if ("classics".equals(cat)) return 0xFF9B59B6;
-        if ("quran".equals(cat)) return 0xFF2ECC71;
         if ("christian".equals(cat)) return 0xFF3498DB;
         if ("sports".equals(cat)) return 0xFF1ABC9C;
         return 0xFF7F8C9B;

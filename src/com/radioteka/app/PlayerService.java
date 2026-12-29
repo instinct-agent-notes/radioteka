@@ -31,6 +31,8 @@ public class PlayerService extends Service
     public static final String ACTION_PLAY = "com.radioteka.app.PLAY";
     public static final String ACTION_TOGGLE = "com.radioteka.app.TOGGLE";
     public static final String ACTION_CLOSE = "com.radioteka.app.CLOSE";
+    public static final String ACTION_NEXT = "com.radioteka.app.NEXT";
+    public static final String ACTION_PREV = "com.radioteka.app.PREV";
     public static final String BROADCAST_STATE = "com.radioteka.app.STATE";
 
     public static final int ST_IDLE = 0;
@@ -55,6 +57,9 @@ public class PlayerService extends Service
     private String curName = "";
     private String curLogo;
     private String curCat = "music";
+    private String curTrack;
+    private IcyMeta icy;
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
     private int state = ST_IDLE;
     private AudioManager am;
     private AudioFocusRequest focusRequest;
@@ -130,6 +135,16 @@ public class PlayerService extends Service
             public void onStop() {
                 closeAll();
             }
+
+            @Override
+            public void onSkipToNext() {
+                skip(1);
+            }
+
+            @Override
+            public void onSkipToPrevious() {
+                skip(-1);
+            }
         });
     }
 
@@ -150,6 +165,10 @@ public class PlayerService extends Service
                 startForegroundNow();
                 startStream();
             }
+        } else if (ACTION_NEXT.equals(action)) {
+            skip(1);
+        } else if (ACTION_PREV.equals(action)) {
+            skip(-1);
         } else if (ACTION_TOGGLE.equals(action)) {
             toggle();
         } else if (ACTION_CLOSE.equals(action)) {
@@ -183,6 +202,60 @@ public class PlayerService extends Service
         }
     }
 
+    /**
+     * Previous / next move through the full station list in the order it is
+     * shipped, and wrap around at both ends. The player bar and the lock screen
+     * buttons both land here, so they always agree.
+     */
+    private void skip(int dir) {
+        java.util.List<Station> list = Stations.load(this);
+        if (list.isEmpty()) return;
+        int at = -1;
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).url.equals(curUrl)) { at = i; break; }
+        }
+        int n = list.size();
+        int next = at < 0 ? 0 : (((at + dir) % n) + n) % n;
+        Station s = list.get(next);
+        curUrl = s.url;
+        curName = s.name;
+        curLogo = s.logo;
+        curCat = s.category;
+        loadArt();
+        startForegroundNow();
+        startStream();
+    }
+
+    /** Title of the track the station is playing right now, when it tells us. */
+    private void startMeta() {
+        stopMeta();
+        if (curUrl == null) return;
+        icy = new IcyMeta(curUrl, curName, new IcyMeta.Listener() {
+            public void onTitle(final String title) {
+                ui.post(new Runnable() {
+                    public void run() {
+                        if (state == ST_IDLE) return;
+                        curTrack = title;
+                        updateSession();
+                        updateNotification();
+                        broadcastState();
+                    }
+                });
+            }
+        });
+        Thread t = new Thread(icy, "icy-meta");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void stopMeta() {
+        if (icy != null) {
+            icy.stop();
+            icy = null;
+        }
+        curTrack = null;
+    }
+
     private void toggle() {
         if (state == ST_PLAYING) {
             pause();
@@ -194,6 +267,7 @@ public class PlayerService extends Service
     private void pause() {
         if (mp != null && state == ST_PLAYING) {
             try { mp.pause(); } catch (Exception ignored) {}
+            stopMeta();
             setState(ST_PAUSED);
         }
     }
@@ -211,6 +285,7 @@ public class PlayerService extends Service
         if (!requestFocus()) return;
         try { mp.start(); } catch (Exception ignored) {}
         setState(ST_PLAYING);
+        startMeta();
     }
 
     private boolean requestFocus() {
@@ -247,6 +322,7 @@ public class PlayerService extends Service
         registerNoisy();
         player.start();
         setState(ST_PLAYING);
+        startMeta();
     }
 
     @Override
@@ -353,14 +429,18 @@ public class PlayerService extends Service
                 .setActions(PlaybackState.ACTION_PLAY
                         | PlaybackState.ACTION_PAUSE
                         | PlaybackState.ACTION_PLAY_PAUSE
-                        | PlaybackState.ACTION_STOP)
+                        | PlaybackState.ACTION_STOP
+                        | PlaybackState.ACTION_SKIP_TO_NEXT
+                        | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
                 .setState(pb, PlaybackState.PLAYBACK_POSITION_UNKNOWN, speed)
                 .build();
         session.setPlaybackState(st);
 
+        String title = curTrack != null && curTrack.length() > 0
+                ? curTrack : (curName != null ? curName : "Radioteka");
         MediaMetadata.Builder md = new MediaMetadata.Builder()
-                .putString(MediaMetadata.METADATA_KEY_TITLE, curName != null ? curName : "Radioteka")
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, "راديو تكا · بث مباشر")
+                .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, curName != null ? curName : "راديو تكا · بث مباشر")
                 .putString(MediaMetadata.METADATA_KEY_ALBUM, "Radioteka");
         if (art != null) {
             md.putBitmap(MediaMetadata.METADATA_KEY_ART, art);
@@ -378,6 +458,7 @@ public class PlayerService extends Service
         i.putExtra("url", curUrl);
         i.putExtra("state", state);
         i.putExtra("name", curName);
+        i.putExtra("title", curTrack);
         sendBroadcast(i);
     }
 
@@ -413,6 +494,14 @@ public class PlayerService extends Service
         PendingIntent togglePi = PendingIntent.getService(this, 1, toggle,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
 
+        Intent prev = new Intent(this, PlayerService.class).setAction(ACTION_PREV);
+        PendingIntent prevPi = PendingIntent.getService(this, 3, prev,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+        Intent next = new Intent(this, PlayerService.class).setAction(ACTION_NEXT);
+        PendingIntent nextPi = PendingIntent.getService(this, 4, next,
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
         Intent close = new Intent(this, PlayerService.class).setAction(ACTION_CLOSE);
         PendingIntent closePi = PendingIntent.getService(this, 2, close,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -420,6 +509,7 @@ public class PlayerService extends Service
         String text;
         boolean playing = state == ST_PLAYING;
         if (state == ST_LOADING) text = "جارٍ التحميل…";
+        else if (playing && curTrack != null && curTrack.length() > 0) text = curTrack;
         else if (playing) text = "بث مباشر";
         else text = "متوقف مؤقتًا";
 
@@ -436,18 +526,21 @@ public class PlayerService extends Service
                 .setOngoing(playing || state == ST_LOADING)
                 .setDeleteIntent(closePi);
 
+        b.addAction(new Notification.Action.Builder(
+                Icon.createWithResource(this, R.drawable.ic_prev), "السابق", prevPi).build());
         if (state != ST_LOADING) {
             b.addAction(new Notification.Action.Builder(
                     Icon.createWithResource(this, playing ? R.drawable.ic_pause : R.drawable.ic_play),
                     playing ? "إيقاف مؤقت" : "تشغيل", togglePi).build());
         }
         b.addAction(new Notification.Action.Builder(
+                Icon.createWithResource(this, R.drawable.ic_next), "التالي", nextPi).build());
+        b.addAction(new Notification.Action.Builder(
                 Icon.createWithResource(this, R.drawable.ic_close), "إغلاق", closePi).build());
 
         Notification.MediaStyle style = new Notification.MediaStyle();
         if (session != null) style.setMediaSession(session.getSessionToken());
-        if (state != ST_LOADING) style.setShowActionsInCompactView(0, 1);
-        else style.setShowActionsInCompactView(0);
+        style.setShowActionsInCompactView(0, 1, 2);
         b.setStyle(style);
 
         if (art != null) b.setLargeIcon(art);
@@ -455,6 +548,7 @@ public class PlayerService extends Service
     }
 
     private void releasePlayer() {
+        stopMeta();
         if (mp != null) {
             try { mp.reset(); mp.release(); } catch (Exception ignored) {}
             mp = null;

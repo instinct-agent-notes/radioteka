@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
 
     private String currentUrl;
+    private String currentTrack;
     private int currentState = PlayerService.ST_IDLE;
 
     private TextView nowName;
@@ -83,6 +84,7 @@ public class MainActivity extends Activity {
             } else {
                 currentUrl = url;
                 currentState = st;
+                currentTrack = i.getStringExtra("title");
             }
             refreshPlayerUi();
             adapter.notifyDataSetChanged();
@@ -220,7 +222,7 @@ public class MainActivity extends Activity {
     private View chipsBar() {
         final String[][] chips = {
                 {"الكل", "all"}, {"المفضلة", "fav"}, {"موسيقى", "music"}, {"شعبي", "sha3by"},
-                {"كلاسيكيات", "classics"}, {"قرآن", "quran"}, {"مسيحي", "christian"},
+                {"كلاسيكيات", "classics"}, {"مسيحي", "christian"},
                 {"رياضة", "sports"}, {"منوعات", "news"}
         };
         HorizontalScrollView hsv = new HorizontalScrollView(this);
@@ -326,6 +328,17 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         bar.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
+        ImageView prev = new ImageView(this);
+        prev.setImageResource(R.drawable.ic_prev);
+        prev.setColorFilter(TXT);
+        prev.setPadding(dp(10), dp(10), dp(10), dp(10));
+        prev.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                sendService(PlayerService.ACTION_PREV, null);
+            }
+        });
+        bar.addView(prev, new LinearLayout.LayoutParams(dp(40), dp(40)));
+
         FrameLayout playWrap = new FrameLayout(this);
         GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
@@ -351,6 +364,17 @@ public class MainActivity extends Activity {
             }
         });
         bar.addView(playWrap);
+
+        ImageView next = new ImageView(this);
+        next.setImageResource(R.drawable.ic_next);
+        next.setColorFilter(TXT);
+        next.setPadding(dp(10), dp(10), dp(10), dp(10));
+        next.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                sendService(PlayerService.ACTION_NEXT, null);
+            }
+        });
+        bar.addView(next, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         ImageView close = new ImageView(this);
         close.setImageResource(R.drawable.ic_close);
@@ -390,6 +414,7 @@ public class MainActivity extends Activity {
             }
         } else {
             currentUrl = s.url;
+            currentTrack = null;
             currentState = PlayerService.ST_LOADING;
             refreshPlayerUi();
             adapter.notifyDataSetChanged();
@@ -423,7 +448,8 @@ public class MainActivity extends Activity {
             nowSpinner.setVisibility(View.GONE);
             nowBtn.setVisibility(View.VISIBLE);
             if (currentState == PlayerService.ST_PLAYING) {
-                nowStatus.setText("بث مباشر");
+                nowStatus.setText(currentTrack != null && currentTrack.length() > 0
+                        ? currentTrack : "بث مباشر");
                 nowBtn.setImageResource(R.drawable.ic_pause);
             } else {
                 nowStatus.setText("متوقف مؤقتًا");
