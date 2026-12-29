@@ -205,5 +205,47 @@
   "category": "christian",
   "url": "https://usa18.fastcast4u.com/proxy/copt4gmain?mp=/1",
   "id": "إذاعة_أقباط_العالم"
+ },
+ {
+  "name": "راديو عذراء الزيتون",
+  "category": "christian",
+  "url": "https://cast.az-streamingserver.com/proxy/stmary?mp=/stream",
+  "id": "راديو_عذراء_الزيتون"
+ },
+ {
+  "name": "راديو مصر على الهوا (Egonair)",
+  "category": "music",
+  "url": "https://radio.socialgenix.com/8004/stream",
+  "id": "راديو_مصر_على_الهوا"
+ },
+ {
+  "name": "راديو موجة",
+  "category": "music",
+  "url": "https://radio.hhost.host/8040/stream/1/",
+  "id": "راديو_موجة"
+ },
+ {
+  "name": "أربيسك إف إم",
+  "category": "music",
+  "url": "http://185.4.87.79:8000/stream.mp3",
+  "id": "أربيسك_إف_إم"
+ },
+ {
+  "name": "راديو ألوان إف إم",
+  "category": "music",
+  "url": "https://stream.zeno.fm/fhhhcrvxhchvv",
+  "id": "راديو_ألوان_إف_إم"
+ },
+ {
+  "name": "راديو صوتك",
+  "category": "music",
+  "url": "https://radio.radiosotak.com/sotak_mp3",
+  "id": "راديو_صوتك"
+ },
+ {
+  "name": "راديو الرجال إف إم",
+  "category": "music",
+  "url": "https://stream.zeno.fm/ebitxokyr7ptv",
+  "id": "راديو_الرجال_إف_إم"
  }
 ]
