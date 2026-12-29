@@ -1,0 +1,23 @@
+# Build output (tools/build.sh)
+gen/
+classes/
+dex/
+compiled.zip
+app-unaligned.apk
+app-dex.apk
+radioteka.apk
+*.apk
+*.aab
+
+# Signing material - never commit these
+keystore/
+*.jks
+*.keystore
+*.pass
+*.p12
+*.pem
+*.key
+
+# Local
+.DS_Store
+*.log
