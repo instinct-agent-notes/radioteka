@@ -3,6 +3,15 @@
 Android radio app for Egyptian stations. Pure Java, no AndroidX, no Gradle.
 Package `com.radioteka.app`, versionCode 4, versionName 1.3, minSdk 26, targetSdk 36.
 
+## Reconstruction note
+
+The 1.4 to 1.7 changes in this repository were reconstructed from the delivery
+log and verified stream checks after the original source tree was lost, so this
+tree is not a byte-for-byte copy of the APKs that shipped. The 42-station list
+of 1.7 was recovered exactly from the web build. Signing keys are not included:
+a build from this tree is signed with a key you generate, so it is debug-signed
+and cannot update an existing install.
+
 ## What is in this archive
 
 - `AndroidManifest.xml`, `src/`, `res/`, `assets/` — the full source of 1.3
