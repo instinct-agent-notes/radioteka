@@ -1,7 +1,7 @@
-# Radioteka — build archive (1.3)
+# Radioteka — source (1.7)
 
 Android radio app for Egyptian stations. Pure Java, no AndroidX, no Gradle.
-Package `com.radioteka.app`, versionCode 4, versionName 1.3, minSdk 26, targetSdk 36.
+Package `com.radioteka.app`, versionCode 8, versionName 1.7, minSdk 26, targetSdk 36.
 
 ## Reconstruction note
 
@@ -12,15 +12,15 @@ of 1.7 was recovered exactly from the web build. Signing keys are not included:
 a build from this tree is signed with a key you generate, so it is debug-signed
 and cannot update an existing install.
 
-## What is in this archive
+## What is in this repository
 
-- `AndroidManifest.xml`, `src/`, `res/`, `assets/` — the full source of 1.3
-- `assets/stations.json` — 44 verified stations (name, category, stream URL, optional logo)
-- `assets/logos/` — 16 real station logos, 96x96 PNG. Stations without a logo get a
-  coloured circle with the first letter of the name (LogoLoader draws it).
+- `AndroidManifest.xml`, `src/`, `res/`, `assets/` — the full source of 1.7
+- `assets/stations.json` — 42 stations (name, category, stream URL, optional logo, and
+  a `resolve` endpoint for the one station that only publishes short lived URLs)
+- `assets/logos/` — 16 station logos, 96x96 PNG (one belongs to a station removed in
+  1.4). Stations without a logo get a coloured circle with the first letter of the name
+  (LogoLoader draws it).
 - `assets/fonts/` — Tajawal regular + bold
-- `keystore/radioteka.keystore` — the app signing keystore (alias `radioteka`)
-- `keystore/keystore.pass` — the store/key password, one line
 - `tools/build.sh`, `tools/sign.sh` — the exact build and signing commands
 
 ## Signing — do not change the key
